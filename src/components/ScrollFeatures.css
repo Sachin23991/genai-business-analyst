@@ -1,0 +1,341 @@
+/* Main Container */
+.scroll-features {
+  position: relative;
+  background: linear-gradient(to bottom, #0f172a, #1e293b, #0f172a);
+  padding: 5rem 0;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+/* Background Elements */
+.background-elements {
+  position: absolute;
+  inset: 0;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.bg-blob {
+  position: absolute;
+  width: 24rem;
+  height: 24rem;
+  border-radius: 50%;
+  filter: blur(3rem);
+  animation: pulse 4s ease-in-out infinite;
+}
+
+.blob-1 {
+  top: 25%;
+  left: 25%;
+  background: #3b82f6;
+}
+
+.blob-2 {
+  bottom: 25%;
+  right: 25%;
+  background: #8b5cf6;
+  animation-delay: 1s;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+/* Section Header - FIXED */
+.section-header {
+  text-align: center;
+  margin-bottom: 5rem;
+  max-width: 90rem; /* Changed from 4rem to 90rem */
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 1.5rem; /* Added padding */
+}
+
+.section-title {
+  font-size: 3rem;
+  font-weight: 900;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(to right, #60a5fa, #a78bfa, #f472b6);
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  line-height: 1.2;
+  white-space: nowrap; /* Prevents line breaks */
+  overflow: hidden; /* Prevents overflow */
+}
+
+
+/* Responsive adjustments for title */
+@media (max-width: 1024px) {
+  .section-title {
+    font-size: 2.5rem;
+    white-space: normal; /* Allow wrapping on smaller screens */
+  }
+}
+
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 2rem;
+    white-space: normal; /* Allow wrapping on mobile */
+  }
+}
+
+@media (max-width: 480px) {
+  .section-title {
+    font-size: 1.75rem;
+  }
+}
+.section-subtitle {
+  font-size: 1.25rem;
+  color: #d1d5db;
+  max-width: 48rem;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Features Container */
+.features-container {
+  max-width: 112rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Feature Card */
+.feature-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  margin-bottom: 8rem;
+  opacity: 0;
+}
+
+.feature-card.reverse {
+  direction: rtl;
+}
+
+.feature-card.reverse > * {
+  direction: ltr;
+}
+
+/* Feature Text */
+.feature-text {
+  padding: 2rem 0;
+}
+
+.feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 1rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.feature-icon .icon {
+  width: 2rem;
+  height: 2rem;
+  color: white;
+}
+
+.feature-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+
+.feature-description {
+  font-size: 1.125rem;
+  color: #d1d5db;
+  margin-bottom: 2rem;
+  line-height: 1.7;
+}
+
+.feature-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 1.125rem;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
+}
+
+.feature-button:hover {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Image Container */
+.feature-image-container {
+  position: relative;
+}
+
+.feature-image-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.feature-image {
+  width: 100%;
+  height: 25rem;
+  object-fit: cover;
+  position: relative;
+  z-index: 1;
+}
+
+/* Animated Border - Only on border, NOT covering image */
+.animated-border {
+  position: absolute;
+  inset: -2px;
+  border-radius: 1.5rem;
+  padding: 2px;
+  opacity: 0.6;
+  z-index: 0;
+}
+
+.animated-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg, transparent, currentColor, transparent);
+  animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+/* Floating Elements */
+.floating-element {
+  position: absolute;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+.floating-element.top-right {
+  top: -1rem;
+  right: -1rem;
+}
+
+.floating-element.bottom-left {
+  bottom: -1rem;
+  left: -1rem;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* Gradient Classes */
+.blue-purple {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+}
+
+.purple-pink {
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+}
+
+.green-blue {
+  background: linear-gradient(135deg, #10b981, #3b82f6);
+}
+
+.orange-red {
+  background: linear-gradient(135deg, #f97316, #ef4444);
+}
+
+/* Bottom CTA */
+.bottom-cta {
+  text-align: center;
+  margin-top: 8rem;
+}
+
+.cta-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 2rem;
+}
+
+.cta-button {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: white;
+  padding: 1.5rem 3rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 1.25rem;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .feature-card {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    text-align: center;
+  }
+  
+  .feature-card.reverse {
+    direction: ltr;
+  }
+  
+  .section-title {
+    font-size: 2.5rem;
+  }
+  
+  .feature-title {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .scroll-features {
+    padding: 3rem 0;
+  }
+  
+  .section-header {
+    margin-bottom: 3rem;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .features-container {
+    padding: 0 1rem;
+  }
+  
+  .feature-card {
+    margin-bottom: 4rem;
+  }
+  
+  .feature-title {
+    font-size: 1.75rem;
+  }
+  
+  .feature-image {
+    height: 20rem;
+  }
+}
